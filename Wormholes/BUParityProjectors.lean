@@ -1,0 +1,14 @@
+module
+
+public import Bosonization.ParityProjectors
+
+public section
+
+namespace Wormholes
+
+export Bosonization (evenPart oddPart comp_evenPart comp_oddPart evenPart_natural oddPart_natural
+  evenPart_add_oddPart evenPart_sub_oddPart evenPart_comp_involution oddPart_comp_involution
+  evenPart_idempotent oddPart_idempotent evenPart_comp_oddPart oddPart_comp_evenPart
+  evenPart_of_id oddPart_of_id evenPart_of_neg_id oddPart_of_neg_id)
+
+end Wormholes

@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Compatibility entry point. Use the caller's Lake, Elan and cache settings.
+set -eu
+cd "$(dirname "$0")"
+exec lake "$@"

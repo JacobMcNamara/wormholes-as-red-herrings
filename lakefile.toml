@@ -1,0 +1,47 @@
+name = "arxiv260701322"
+version = "0.1.0"
+defaultTargets = ["Wormholes"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SetupCheck"
+
+[[lean_lib]]
+name = "Wormholes"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+[[lean_lib]]
+name = "WStar"
+
+[[lean_lib]]
+name = "HilbertSum"
+
+[[lean_lib]]
+name = "Bosonization"
+
+[[lean_lib]]
+name = "Examples"
+globs = ["Examples.+"]
+
+[[lean_lib]]
+name = "EuclideanSemigroup"
+
+[[lean_lib]]
+name = "SpectralMoments"
+
+[[lean_lib]]
+name = "UnitaryDuality"
+
+[[lean_lib]]
+name = "HilbertKernel"
+
+[[lean_lib]]
+name = "SuperHilbert"

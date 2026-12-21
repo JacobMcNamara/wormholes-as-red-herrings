@@ -1,0 +1,20 @@
+.lake/
+*.log
+
+# Local copies of the paper and compressed backups
+/references/*
+!/references/README.md
+!/references/SHA256SUMS
+*.tar.gz
+*.tar.gz.sha256
+
+# Local verification reports
+/verification/[0-9]*/
+/verification/integrity.txt
+
+# Local credentials and generated Lean files
+.env
+.env.*
+*.olean
+*.ilean
+*.trace

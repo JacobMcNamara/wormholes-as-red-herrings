@@ -1,0 +1,30 @@
+import Wormholes.SourceTheorem
+
+open Wormholes.Source
+open scoped Manifold
+
+set_option pp.universes true in
+#check @Wormholes.Source.theorem_1_1
+#print axioms Wormholes.Source.theorem_1_1
+
+universe u r w y z s p q
+
+example {d : ℕ} (X : HigherSheaf.{u,0,0,r} (𝓡 d))
+    (T : X.SourceTopology.{u,0,0,r,w})
+    (G : HigherSheaf.UnitaryGeometry (halfSpace d) T)
+    (ζ : X.Closed → ℂ) (hζ : G.Axioms ζ) :
+    G.Conclusion.{u,0,0,r,w,y,z,s,p,q} hζ :=
+  Wormholes.Source.theorem_1_1 X T G ζ hζ
+
+#print Wormholes.Source.HigherSheaf
+#print Wormholes.Source.HigherSheaf.SourceTopology
+#print Wormholes.Source.HigherSheaf.Variation
+#print Wormholes.Source.SmoothStack.FieldTopology.ContinuousDescent
+#print Wormholes.Source.HigherSheaf.UnitaryGeometry
+#print Wormholes.Source.SmoothStack.UnitaryStructure
+#print Wormholes.Source.HigherSheaf.Axioms
+#print Wormholes.Source.HigherSheaf.UnitaryGeometry.Conclusion
+#print Wormholes.Source.HigherSheaf.UnitaryGeometry.Invariants
+#print Wormholes.UnitaryBordism.Cylinders.CanonicalLaws
+#print Wormholes.UnitaryBordism.Cylinders.FullGroup
+#print Wormholes.UnitaryBordism.Cylinders.BabyUniverseLaws

@@ -1,0 +1,162 @@
+module
+
+public import Wormholes.SimpleTarget
+public import Wormholes.SimpleTransfer
+
+/-!
+# Two actions linked by a stable family of maps
+
+A family of maps between two unitary actions generates common matrix
+diagrams when products with adjoints reduce to scalar multiples of the base
+action. The two actions may be carried by unrelated groups.
+-/
+
+@[expose] public noncomputable section
+open Matrix
+open scoped Classical
+
+namespace Wormholes
+
+variable {G H K : Type*} [Group G] [Group H]
+  {E C : Bool → Type*} [∀ i, Fintype (E i)] [∀ i, Fintype (C i)]
+  (L : G → Matrix (E false) (E false) ℂ)
+  (R : G → Matrix (C false) (C false) ℂ)
+  (P : H → Matrix (E true) (E true) ℂ)
+  (Q : H → Matrix (C true) (C true) ℂ)
+  (M : K → Matrix (E false) (E true) ℂ)
+  (N : K → Matrix (C false) (C true) ℂ)
+
+/-- Compatible actions and maps, with adjoint products reducible at the base. -/
+structure TwoActions : Prop where
+  base : CommonCharacter L R
+  top : CommonCharacter P Q
+  left : ∀ g k, ∃ k', L g * M k = M k' ∧ R g * N k = N k'
+  right : ∀ k h, ∃ k', M k * P h = M k' ∧ N k * Q h = N k'
+  reduce : ∀ k l, ∃ c : ℂ, ∃ g,
+    M k * (M l)ᴴ = c • L g ∧ N k * (N l)ᴴ = c • R g
+
+namespace TwoActions
+open MatrixDiagrams
+
+inductive Down : ∀ i j, MatrixPair E C i j → Prop
+  | base (g : G) : Down false false (L g,R g)
+  | top (h : H) : Down true true (P h,Q h)
+  | map (k : K) : Down false true (M k,N k)
+
+def maps (i j) : Set (MatrixPair E C i j) := {a | Down L R P Q M N i j a}
+
+variable {L R P Q M N} (A : TwoActions L R P Q M N)
+include A
+
+/-- The generators satisfy the contraction criterion. -/
+theorem contractions : MatrixDiagrams.Contractions (maps L R P Q M N) where
+  identity := by
+    intro i
+    cases i
+    · have h := Down.base (L := L) (R := R) (P := P) (Q := Q) (M := M) (N := N) 1
+      rw [A.base.one_left, A.base.one_right] at h
+      exact h
+    · have h := Down.top (L := L) (R := R) (P := P) (Q := Q) (M := M) (N := N) 1
+      rw [A.top.one_left, A.top.one_right] at h
+      exact h
+  comp := by
+    intro i j k a b ha hb
+    change Down L R P Q M N _ _ _ at ha hb ⊢
+    cases ha with
+    | base g =>
+      cases hb with
+      | base h =>
+        simpa only [MatrixPair.mul, A.base.mul_left, A.base.mul_right] using
+          Down.base (L := L) (R := R) (P := P) (Q := Q) (M := M) (N := N) (g*h)
+      | map x =>
+        obtain ⟨y,hy,hy'⟩ := A.left g x
+        simp only [MatrixPair.mul,hy,hy']
+        exact Down.map _
+    | top g =>
+      cases hb with
+      | top h =>
+        simpa only [MatrixPair.mul, A.top.mul_left, A.top.mul_right] using
+          Down.top (L := L) (R := R) (P := P) (Q := Q) (M := M) (N := N) (g*h)
+    | map x =>
+      cases hb with
+      | top h =>
+        obtain ⟨y,hy,hy'⟩ := A.right x h
+        simp only [MatrixPair.mul,hy,hy']
+        exact Down.map _
+  reduce := by
+    intro i j k a b ha hb
+    change Down L R P Q M N _ _ _ at ha hb
+    cases ha with
+    | base g =>
+      cases hb with
+      | base h =>
+        apply Submodule.subset_span
+        refine ⟨false,_,Down.base g⁻¹,_,Down.base h⁻¹,?_⟩
+        simp [MatrixPair.mul,MatrixPair.adj,A.base.star_left,A.base.star_right]
+    | top g =>
+      cases hb with
+      | top h =>
+        apply Submodule.subset_span
+        refine ⟨true,_,Down.top g⁻¹,_,Down.top h⁻¹,?_⟩
+        simp [MatrixPair.mul,MatrixPair.adj,A.top.star_left,A.top.star_right]
+      | map x =>
+        obtain ⟨y,hy,hy'⟩ := A.right x g⁻¹
+        apply Submodule.subset_span
+        refine ⟨false,_,Down.map y,_,Down.base 1,?_⟩
+        simp [MatrixPair.mul,MatrixPair.adj,← hy,← hy',
+          A.base.one_left,A.base.one_right,A.top.star_left,A.top.star_right]
+    | map x =>
+      cases hb with
+      | top h =>
+        obtain ⟨y,hy,hy'⟩ := A.right x h⁻¹
+        apply Submodule.subset_span
+        refine ⟨false,_,Down.base 1,_,Down.map y,?_⟩
+        simp [MatrixPair.mul,MatrixPair.adj,hy,hy',
+          A.base.one_left,A.base.one_right,A.top.star_left,A.top.star_right]
+      | map y =>
+        obtain ⟨c,g,hg,hg'⟩ := A.reduce x y
+        have he : (L g,R g) ∈ through (maps L R P Q M N) false false := by
+          refine ⟨false,_,Down.base 1,_,Down.base g,?_⟩
+          simp [MatrixPair.mul,MatrixPair.adj,A.base.one_left,A.base.one_right]
+        simp only [MatrixPair.mul,MatrixPair.adj,hg,hg']
+        exact (Submodule.span ℂ _).smul_mem c (Submodule.subset_span he)
+  gram := by
+    intro i j a b ha hb
+    change Down L R P Q M N _ _ _ at ha hb
+    cases ha with
+    | base g =>
+      cases hb with
+      | base h => exact A.base.diagrams.gram _ _ (A.base.member g) (A.base.member h)
+    | top g =>
+      cases hb with
+      | top h => exact A.top.diagrams.gram _ _ (A.top.member g) (A.top.member h)
+    | map x =>
+      cases hb with
+      | map y =>
+        obtain ⟨c,g,hg,hg'⟩ := A.reduce y x
+        rw [Matrix.trace_mul_comm,Matrix.trace_mul_comm (N x)ᴴ,hg,hg']
+        simp only [Matrix.trace_smul,A.base.trace]
+
+/-- The common diagrams generated by both actions and the linking maps. -/
+def diagrams : MatrixDiagrams E C := A.contractions.diagrams
+
+theorem base_mem (g : G) : (L g,R g) ∈ A.diagrams.hom false false :=
+  A.contractions.member _ (Down.base g)
+
+theorem top_mem (h : H) : (P h,Q h) ∈ A.diagrams.hom true true :=
+  A.contractions.member _ (Down.top h)
+
+theorem map_mem (k : K) : (M k,N k) ∈ A.diagrams.hom false true :=
+  A.contractions.member _ (Down.map k)
+
+theorem transfer_base (g : G) : A.diagrams.transfer false false (R g) = L g :=
+  A.diagrams.transfer_pair false false (L g,R g) (A.base_mem g)
+
+theorem transfer_top (h : H) : A.diagrams.transfer true true (Q h) = P h :=
+  A.diagrams.transfer_pair true true (P h,Q h) (A.top_mem h)
+
+theorem transfer_map (k : K) : A.diagrams.transfer false true (N k) = M k :=
+  A.diagrams.transfer_pair false true (M k,N k) (A.map_mem k)
+
+end TwoActions
+end Wormholes
