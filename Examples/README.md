@@ -3,7 +3,7 @@
 [Contents](../README.md) · [From the paper to Lean](../Wormholes/README.md) · [Checking the proof](../verification/README.md)
 
 Each library can be imported without importing `Wormholes`.
-The repository includes no license granting [permission to reuse the code](../references/README.md#permission-to-reuse-the-code).
+The libraries are licensed under the [Apache License, Version 2.0](../LICENSE).
 
 The first column links to its mathematical introduction. The example
 in each row uses the indicated library as its only import. The last
