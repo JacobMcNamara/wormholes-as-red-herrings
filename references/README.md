@@ -86,9 +86,11 @@ used here and the scope of the checks.
 ## Permission to reuse the code
 
 The code and documentation in this repository are licensed under
-the [Apache License, Version 2.0](../LICENSE). Contact the rights holders about reuse. A dependency's license governs
-that dependency. At the pinned revisions Mathlib, Tau Ceti, Batteries,
-Aesop, Qq, ProofWidgets, LeanSearchClient, import-graph and Plausible
-carry Apache-2.0 licenses. lean4-cli carries an MIT license. Consult
-the upstream license and notice files before redistributing dependencies
-or built artifacts. The manuscript is distributed separately through arXiv.
+the [Apache License, Version 2.0](../LICENSE).
+
+A dependency's license governs that dependency. At the pinned revisions
+Mathlib, Tau Ceti, Batteries, Aesop, Qq, ProofWidgets, LeanSearchClient,
+import-graph and Plausible carry Apache-2.0 licenses. lean4-cli carries
+an MIT license. Consult the upstream license and notice files before
+redistributing dependencies or built artifacts. The manuscript is
+distributed separately through arXiv.

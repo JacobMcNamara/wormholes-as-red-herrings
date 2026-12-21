@@ -130,12 +130,14 @@ of the paper $G$ denotes the symmetry group.
 
 ## Results and limitations
 
-The dependency and import checks pass. The source scan reports
-3,143 tracked Lean files and no matches. The
-[formalization](https://github.com/JacobMcNamara/wormholes-as-red-herrings/commit/273e8d5ad7b8a0e478b2e66161beb3026017040c)
-passed the full build, both checks of axiom dependencies and the
-standalone application. Theorem 1.1 depends on `propext`,
-`Classical.choice` and `Quot.sound`.
+For version `1.0.0`, the dependency and import checks passed. The source
+scan found no matches in 3,143 tracked Lean files.
+
+The full build, both checks of axiom dependencies and the standalone
+application passed on an earlier revision. Since then, the only changes
+to the Lean files have been two documentation comments. The Lean version,
+dependency revisions, build targets and checking programs are unchanged.
+Theorem 1.1 depends on `propext`, `Classical.choice` and `Quot.sound`.
 
 These results concern the [formal statement](../docs/Statement.md).
 Judging whether it expresses the intended mathematics requires comparing
